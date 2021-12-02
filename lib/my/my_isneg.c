@@ -6,13 +6,12 @@
 */
 int my_isneg(int nb)
 {
-    int a = 80;
-    int b = 78;
+    int y = 1;
+    int n = 0;
 
     if (nb >= 0) {
-        return (a);
-    }
-    else {
-        return (b);
+        return n;
+    } else {
+        return y;
     }
 }
