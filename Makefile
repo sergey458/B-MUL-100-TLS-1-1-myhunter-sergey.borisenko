@@ -39,12 +39,19 @@ SRC	=	lib/my/my_compute_power_rec.c	\
 		lib/my/my_strupcase.c		\
 		lib/my/my_swap.c
 
+PROG	=	duck_hunt.c
+
+MAIN	=	my_hunter
+
 OBJ	=	$(SRC:.c=.o)
+
+$(MAIN): $(LIB)
+	gcc -o $(MAIN) $(PROG) -L./lib/ -lmy -lcsfml-graphics -lcsfml-window -lcsfml-system
 
 $(LIB):	$(OBJ)
 	ar rc ./lib/$(LIB) $(OBJ)
 
-all: $(LIB)
+all: $(MAIN)
 
 clean:
 	rm -f *~
@@ -53,5 +60,6 @@ clean:
 fclean: clean
 	rm -f $(OBJ)
 	rm -f ./lib/$(LIB)
+	rm -rf *.o
 
 re: fclean all

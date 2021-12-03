@@ -6,14 +6,24 @@
 */
 #include <SFML/Audio.h>
 #include <SFML/Graphics.h>
+#include <SFML/Graphics/Export.h>
+#include <SFML/Window.h>
+#include <SFML/System.h>
 #include <stdio.h>
+#include "include/my.h"
 
 void loop(sfRenderWindow *win, sfSprite *sprite, sfEvent event)
 {
+    sfIntRect rect;
+    rect.height = 110;
+    rect.left = 110;
+    rect.top = 0;
+    rect.width = 110;
     while (sfRenderWindow_pollEvent(win, &event)) {
         if (event.type == sfEvtClosed)
             sfRenderWindow_close(win);
         sfRenderWindow_clear(win, sfBlack);
+        sfSprite_setTextureRect(sprite, rect);
         sfRenderWindow_drawSprite(win, sprite, NULL);
         sfRenderWindow_display(win);
     }
@@ -50,6 +60,18 @@ int main(void)
     sfTexture *texture;
     sfSprite *sprite;
 
+    sfClock *clock;
+    sfTime time;
+    float seconds;
+    clock = sfClock_create();
+    //while (1) {
+        //time = sfClock_getElapsedTime(clock);
+        //seconds = time.microseconds / 1000000.0;
+        //if (seconds > 1.0) {
+            //my_putstr("One more second elapsed...");
+            //sfClock_restart(clock);
+        //}
+    //}
     succ = duck_hunt(win, texture, sprite);
     return succ;
 }
