@@ -12,7 +12,21 @@
 #include <stdio.h>
 #include "include/my.h"
 
-int chrono(sfRenderWindow *win, sfSprite *sprite, sfIntRect rect)
+void superposition(sfRenderWindow *win, sfSprite *sprite, int *hltw)
+{
+    sfIntRect r;
+    r.height = hltw[0];
+    r.left = hltw[1];
+    r.top = hltw[2];
+    r.width = hltw[3];
+
+    sfRenderWindow_clear(win, sfBlack);
+    sfSprite_setTextureRect(sprite, r);
+    sfRenderWindow_drawSprite(win, sprite, NULL);
+    sfRenderWindow_display(win);
+}
+
+void chrono(sfRenderWindow *win, sfSprite *sprite, int *hltw)
 {
     int off = 0;
     float seconds;
@@ -21,62 +35,76 @@ int chrono(sfRenderWindow *win, sfSprite *sprite, sfIntRect rect)
 
     clock = sfClock_create();
     while (off != 1) {
-        sfRenderWindow_clear(win, sfBlack);
-        sfSprite_setTextureRect(sprite, rect);
-        sfRenderWindow_drawSprite(win, sprite, NULL);
-        sfRenderWindow_display(win);
         time = sfClock_getElapsedTime(clock);
         seconds = time.microseconds / 1000000.0;
-        if (seconds > 1.0) {
+        if (seconds > 0.20) {
+            superposition(win, sprite, hltw);
             my_putstr("One more second elapsed...");
+            my_put_nbr(hltw[0]);
+            my_putstr("/");
+            my_put_nbr(hltw[1]);
+            my_putstr("/");
+            my_put_nbr(hltw[2]);
+            my_putstr("/");
+            my_put_nbr(hltw[3]);
+            my_putstr("/");
             sfClock_restart(clock);
-            off = 1;
             sfClock_destroy(clock);
+            off = 1;
         }
     }
-    return off;
 }
 
-void loop(sfRenderWindow *win, sfSprite *sprite, sfEvent event)
+void loop(sfRenderWindow *win, sfSprite *sprite, sfEvent event, int *hltw)
 {
-    int off = 0;
-    sfIntRect rect;
-
-    rect.height = 110;
-    rect.left = 110;
-    rect.top = 0;
-    rect.width = 110;
     while (sfRenderWindow_pollEvent(win, &event)) {
         if (event.type == sfEvtClosed) {
             sfRenderWindow_close(win);
-            off = 1;
         }
     }
-    off = chrono(win, sprite, rect);
+    chrono(win, sprite, hltw);
+}
+
+void destroy(sfRenderWindow *win, sfTexture *texture, sfSprite *sprite)
+{
+    sfSprite_destroy(sprite);
+    sfTexture_destroy(texture);
+    sfRenderWindow_destroy(win);
+}
+
+int *hltw_mover(int *hltw)
+{
+    hltw[1] = hltw[1] + 110;
+    if (hltw[1] > 221) {
+        hltw[0] = 110;
+        hltw[1] = 0;
+        hltw[2] = 0;
+        hltw[3] = 110;
+    }
+    return hltw;
 }
 
 int duck_hunt(sfRenderWindow *win, sfTexture *texture, sfSprite *sprite)
 {
-    int EXIT_SUCCESS = 0;
-    int EXIT_FAILURE = 84;
+    int hltw[] = {110, -110, 0, 110};
+    int exit = 0;
     sfVideoMode mode = {800, 600, 32};
     sfEvent event;
 
     win = sfRenderWindow_create(mode, "MY HUNTER", sfResize | sfClose, NULL);
     if (!win)
-        return EXIT_FAILURE;
+        exit = 84;
     texture = sfTexture_createFromFile("sprites/duck.png", NULL);
     if (!texture)
-        return EXIT_FAILURE;
+        exit = 84;
     sprite = sfSprite_create();
     sfSprite_setTexture(sprite, texture, sfTrue);
     while (sfRenderWindow_isOpen(win)) {
-        loop(win, sprite, event);
+        hltw_mover(hltw);
+        loop(win, sprite, event, hltw);
     }
-    sfSprite_destroy(sprite);
-    sfTexture_destroy(texture);
-    sfRenderWindow_destroy(win);
-    return EXIT_SUCCESS;
+    destroy(win, texture, sprite);
+    return exit;
 }
 
 int main(void)
