@@ -11,64 +11,22 @@
 #include <SFML/System.h>
 #include <stdio.h>
 #include "include/my.h"
+#include "include/my_hunter.h"
 
-void superposition(sfRenderWindow *win, sfSprite *sprite, int *hltw)
-{
-    sfIntRect r;
-    r.height = hltw[0];
-    r.left = hltw[1];
-    r.top = hltw[2];
-    r.width = hltw[3];
-
-    sfRenderWindow_clear(win, sfBlack);
-    sfSprite_setTextureRect(sprite, r);
-    sfRenderWindow_drawSprite(win, sprite, NULL);
-    sfRenderWindow_display(win);
-}
-
-void chrono(sfRenderWindow *win, sfSprite *sprite, int *hltw)
-{
-    int off = 0;
-    float seconds;
-    sfClock *clock;
-    sfTime time;
-
-    clock = sfClock_create();
-    while (off != 1) {
-        time = sfClock_getElapsedTime(clock);
-        seconds = time.microseconds / 1000000.0;
-        if (seconds > 0.20) {
-            superposition(win, sprite, hltw);
-            my_putstr("One more second elapsed...");
-            my_put_nbr(hltw[0]);
-            my_putstr("/");
-            my_put_nbr(hltw[1]);
-            my_putstr("/");
-            my_put_nbr(hltw[2]);
-            my_putstr("/");
-            my_put_nbr(hltw[3]);
-            my_putstr("/");
-            sfClock_restart(clock);
-            sfClock_destroy(clock);
-            off = 1;
-        }
-    }
-}
-
-void loop(sfRenderWindow *win, sfSprite *sprite, sfEvent event, int *hltw)
+void loop(sfRenderWindow *win, sfSprite *s, sfEvent event, int *hltw)
 {
     while (sfRenderWindow_pollEvent(win, &event)) {
         if (event.type == sfEvtClosed) {
             sfRenderWindow_close(win);
         }
     }
-    chrono(win, sprite, hltw);
+    chrono(win, s, hltw);
 }
 
-void destroy(sfRenderWindow *win, sfTexture *texture, sfSprite *sprite)
+void destroy(sfRenderWindow *win, sfTexture *t, sfSprite *s)
 {
-    sfSprite_destroy(sprite);
-    sfTexture_destroy(texture);
+    sfSprite_destroy(s);
+    sfTexture_destroy(t);
     sfRenderWindow_destroy(win);
 }
 
@@ -84,7 +42,7 @@ int *hltw_mover(int *hltw)
     return hltw;
 }
 
-int duck_hunt(sfRenderWindow *win, sfTexture *texture, sfSprite *sprite)
+int duck_hunt(sfRenderWindow *win, sfTexture *t, sfSprite *s)
 {
     int hltw[] = {110, -110, 0, 110};
     int exit = 0;
@@ -94,16 +52,16 @@ int duck_hunt(sfRenderWindow *win, sfTexture *texture, sfSprite *sprite)
     win = sfRenderWindow_create(mode, "MY HUNTER", sfResize | sfClose, NULL);
     if (!win)
         exit = 84;
-    texture = sfTexture_createFromFile("sprites/duck.png", NULL);
-    if (!texture)
+    t = sfTexture_createFromFile("sprites/duck.png", NULL);
+    if (!t)
         exit = 84;
-    sprite = sfSprite_create();
-    sfSprite_setTexture(sprite, texture, sfTrue);
+    s = sfSprite_create();
+    sfSprite_setTexture(s, t, sfTrue);
     while (sfRenderWindow_isOpen(win)) {
         hltw_mover(hltw);
-        loop(win, sprite, event, hltw);
+        loop(win, s, event, hltw);
     }
-    destroy(win, texture, sprite);
+    destroy(win, t, s);
     return exit;
 }
 
@@ -111,9 +69,9 @@ int main(void)
 {
     int succ = 0;
     sfRenderWindow *win;
-    sfTexture *texture;
-    sfSprite *sprite;
+    sfTexture *t;
+    sfSprite *s;
 
-    succ = duck_hunt(win, texture, sprite);
+    succ = duck_hunt(win, t, s);
     return succ;
 }
