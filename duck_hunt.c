@@ -58,13 +58,33 @@ int duck_hunt(sfRenderWindow *win, sfTexture *t, sfSprite *s)
     return exit;
 }
 
-int main(void)
+void description(void)
+{
+    my_putstr("MY HUNTER");
+    my_putstr("\n");
+    my_putstr("\n");
+    my_putstr("Le but de ce jeu est de ne pas laiser le canard");
+    my_putstr(" sortir de l'air de jeu.");
+    my_putstr("\n");
+    my_putstr("Pour cela clickez lui dessus afin de le renvoyer");
+    my_putstr(" à sa ligne de départ.");
+    my_putstr("\n");
+    my_putstr("Le joueur qui a retenu la canard le plus longtemps");
+    my_putstr(" a gagné !");
+    my_putstr("\n");
+}
+
+int main(int argc, char *argv[])
 {
     int succ = 0;
     sfRenderWindow *win;
     sfTexture *t;
     sfSprite *s;
 
-    succ = duck_hunt(win, t, s);
+    if (argc < 2)
+        succ = duck_hunt(win, t, s);
+    else
+        if (argv[1][1] == 'h')
+            description();
     return succ;
 }
