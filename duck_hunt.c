@@ -13,18 +13,6 @@
 #include "include/my.h"
 #include "include/my_hunter.h"
 
-void loop(sfRenderWindow *win, sfSprite *s, int *hltw, int *xy)
-{
-    sfEvent event;
-
-    while (sfRenderWindow_pollEvent(win, &event)) {
-        if (event.type == sfEvtClosed) {
-            sfRenderWindow_close(win);
-        }
-    }
-    chrono(win, s, hltw, xy);
-}
-
 void destroy(sfRenderWindow *win, sfTexture *t, sfSprite *s)
 {
     sfSprite_destroy(s);

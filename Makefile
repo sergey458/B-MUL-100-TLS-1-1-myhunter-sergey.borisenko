@@ -40,7 +40,8 @@ SRC	=	lib/my/my_compute_power_rec.c	\
 		lib/my/my_swap.c
 
 PROG	=	duck_hunt.c	\
-		duck_hunt2.c
+		duck_hunt2.c	\
+		duck_hunt3.c
 
 MAIN	=	my_hunter
 
