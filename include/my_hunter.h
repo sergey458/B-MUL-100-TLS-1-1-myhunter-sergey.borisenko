@@ -8,6 +8,6 @@
 #ifndef _BSPRINTF_H_
     #define _BSPRINTF_H_
 
-void superposition(sfRenderWindow *win, sfSprite *s, int *hltw);
-void chrono(sfRenderWindow *win, sfSprite *s, int *hltw);
+void superpo(sfRenderWindow *win, sfSprite *s, int *hltw, int *xy);
+void chrono(sfRenderWindow *win, sfSprite *s, int *hltw, int *xy);
 #endif
